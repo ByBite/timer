@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flip Timer - odliczanie online do daty albo czasu</title>
+    <meta
+      name="description"
+      content="Minimalistyczny flip timer online w stylu klasycznego zegara. Ustaw odliczanie do konkretnej daty i godziny albo zwykły minutnik z tytułem, motywem kolorystycznym i tłem."
+    >
+    <meta name="keywords" content="flip timer, timer online, odliczanie online, minutnik, countdown, zegar flip, odliczanie do daty">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Flip Timer - odliczanie online">
+    <meta property="og:description" content="Prosty timer flip do prezentacji, streamów, wydarzeń i pracy. Odliczaj do daty albo ustaw zwykły minutnik.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="./">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="theme-classic bg-plain">
+    <main class="app" aria-label="Flip timer">
+      <section class="setup" id="setup" aria-labelledby="setup-title">
+        <div class="setup-inner">
+          <p class="eyebrow">Flip Timer</p>
+          <h1 id="setup-title">Odliczanie w stylu flip clock</h1>
+          <p class="intro">
+            Ustaw elegancki timer online do konkretnej daty i godziny albo klasyczny minutnik.
+            Po starcie zostaje tylko opcjonalny tytuł i duże odliczanie.
+          </p>
+
+          <form class="timer-form" id="timer-form">
+            <fieldset class="mode-picker" aria-label="Tryb odliczania">
+              <label>
+                <input type="radio" name="mode" value="date" checked>
+                <span>Do daty</span>
+              </label>
+              <label>
+                <input type="radio" name="mode" value="duration">
+                <span>Timer</span>
+              </label>
+            </fieldset>
+
+            <label class="field">
+              <span>Tytuł</span>
+              <input id="title" name="title" type="text" maxlength="60" placeholder="np. Start wydarzenia">
+            </label>
+
+            <div class="mode-panel is-active" data-panel="date">
+              <label class="field">
+                <span>Data i godzina końca</span>
+                <input id="target-date" name="target-date" type="datetime-local">
+              </label>
+            </div>
+
+            <div class="mode-panel duration-grid" data-panel="duration">
+              <label class="field">
+                <span>Godziny</span>
+                <input id="hours" name="hours" type="number" min="0" max="999" value="0" inputmode="numeric">
+              </label>
+              <label class="field">
+                <span>Minuty</span>
+                <input id="minutes" name="minutes" type="number" min="0" max="59" value="10" inputmode="numeric">
+              </label>
+              <label class="field">
+                <span>Sekundy</span>
+                <input id="seconds" name="seconds" type="number" min="0" max="59" value="0" inputmode="numeric">
+              </label>
+            </div>
+
+            <div class="visual-options">
+              <fieldset class="preview-group" aria-label="Motyw kolorystyczny">
+                <legend>Motyw</legend>
+                <div class="theme-grid">
+                  <label class="preview-option theme-preview theme-preview-classic">
+                    <input type="radio" name="theme" value="classic" checked>
+                    <span class="preview-thumb" aria-hidden="true">
+                      <span class="mini-card">12</span>
+                      <span class="mini-card">45</span>
+                    </span>
+                    <span class="preview-name">Klasyczny czarny</span>
+                  </label>
+
+                  <label class="preview-option theme-preview theme-preview-paper">
+                    <input type="radio" name="theme" value="paper">
+                    <span class="preview-thumb" aria-hidden="true">
+                      <span class="mini-card">12</span>
+                      <span class="mini-card">45</span>
+                    </span>
+                    <span class="preview-name">Jasny papier</span>
+                  </label>
+
+                  <label class="preview-option theme-preview theme-preview-ember">
+                    <input type="radio" name="theme" value="ember">
+                    <span class="preview-thumb" aria-hidden="true">
+                      <span class="mini-card">12</span>
+                      <span class="mini-card">45</span>
+                    </span>
+                    <span class="preview-name">Ciepły kontrast</span>
+                  </label>
+
+                  <label class="preview-option theme-preview theme-preview-mint">
+                    <input type="radio" name="theme" value="mint">
+                    <span class="preview-thumb" aria-hidden="true">
+                      <span class="mini-card">12</span>
+                      <span class="mini-card">45</span>
+                    </span>
+                    <span class="preview-name">Mięta i grafit</span>
+                  </label>
+
+                  <label class="preview-option theme-preview theme-preview-violet">
+                    <input type="radio" name="theme" value="violet">
+                    <span class="preview-thumb" aria-hidden="true">
+                      <span class="mini-card">12</span>
+                      <span class="mini-card">45</span>
+                    </span>
+                    <span class="preview-name">Nocny fiolet</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="preview-group" aria-label="Tło timera">
+                <legend>Tło</legend>
+                <div class="background-grid">
+                  <label class="preview-option background-preview background-preview-plain">
+                    <input type="radio" name="background" value="plain" checked>
+                    <span class="preview-thumb" aria-hidden="true"></span>
+                    <span class="preview-name">Czyste</span>
+                  </label>
+
+                  <label class="preview-option background-preview background-preview-grid">
+                    <input type="radio" name="background" value="grid">
+                    <span class="preview-thumb" aria-hidden="true"></span>
+                    <span class="preview-name">Delikatna siatka</span>
+                  </label>
+
+                  <label class="preview-option background-preview background-preview-studio">
+                    <input type="radio" name="background" value="studio">
+                    <span class="preview-thumb" aria-hidden="true"></span>
+                    <span class="preview-name">Studio</span>
+                  </label>
+
+                  <label class="preview-option background-preview background-preview-stripes">
+                    <input type="radio" name="background" value="stripes">
+                    <span class="preview-thumb" aria-hidden="true"></span>
+                    <span class="preview-name">Subtelne pasy</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <label class="check-field">
+              <input id="fullscreen" name="fullscreen" type="checkbox" checked>
+              <span>Włącz pełny ekran po starcie</span>
+            </label>
+
+            <p class="form-error" id="form-error" role="alert"></p>
+            <button class="start-button" type="submit">Start</button>
+          </form>
+
+          <section class="seo-copy" aria-label="Informacje o timerze">
+            <h2>Timer online do prezentacji, streamów i wydarzeń</h2>
+            <p>
+              Flip Timer sprawdza się jako odliczanie do premiery, webinaru, przerwy,
+              egzaminu, treningu lub spotkania. Możesz użyć konkretnej daty końca albo
+              szybkiego minutnika, a gotowy ekran pozostaje maksymalnie prosty.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section class="stage" id="stage" aria-live="polite" hidden>
+        <button class="back-button" id="back-button" type="button" aria-label="Wróć do ustawień">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="motion-layer" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h2 class="timer-title" id="timer-title"></h2>
+        <p class="finish-notice" id="finish-notice" role="status"></p>
+        <div class="clock" id="clock" role="timer" aria-label="Pozostały czas">
+          <div class="time-unit" data-wrap="days">
+            <div class="flip-card" data-unit="days">
+              <span class="sr-only">Dni</span>
+              <div class="card-face card-top"><span class="digit">00</span></div>
+              <div class="card-face card-bottom"><span class="digit">00</span></div>
+              <div class="card-face flip-top"><span class="digit">00</span></div>
+              <div class="card-face flip-bottom"><span class="digit">00</span></div>
+            </div>
+            <span class="unit-label">dni</span>
+          </div>
+
+          <div class="time-unit">
+            <div class="flip-card" data-unit="hours">
+              <span class="sr-only">Godziny</span>
+              <div class="card-face card-top"><span class="digit">00</span></div>
+              <div class="card-face card-bottom"><span class="digit">00</span></div>
+              <div class="card-face flip-top"><span class="digit">00</span></div>
+              <div class="card-face flip-bottom"><span class="digit">00</span></div>
+            </div>
+            <span class="unit-label">godz.</span>
+          </div>
+
+          <div class="time-unit">
+            <div class="flip-card" data-unit="minutes">
+              <span class="sr-only">Minuty</span>
+              <div class="card-face card-top"><span class="digit">00</span></div>
+              <div class="card-face card-bottom"><span class="digit">00</span></div>
+              <div class="card-face flip-top"><span class="digit">00</span></div>
+              <div class="card-face flip-bottom"><span class="digit">00</span></div>
+            </div>
+            <span class="unit-label">min.</span>
+          </div>
+
+          <div class="time-unit">
+            <div class="flip-card" data-unit="seconds">
+              <span class="sr-only">Sekundy</span>
+              <div class="card-face card-top"><span class="digit">00</span></div>
+              <div class="card-face card-bottom"><span class="digit">00</span></div>
+              <div class="card-face flip-top"><span class="digit">00</span></div>
+              <div class="card-face flip-bottom"><span class="digit">00</span></div>
+            </div>
+            <span class="unit-label">sek.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
